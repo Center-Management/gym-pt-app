@@ -26,6 +26,7 @@ cpSync('supabase/functions/send-reminders/index.ts', 'dist/install/send-reminder
 if (url) writeFileSync('dist/config.js', `window.GYM_CONFIG = ${JSON.stringify({ supabaseUrl: url, supabaseAnonKey: key })};\n`);
 
 // 체험판(서버 없이 배포한 원본)의 사용법 페이지에는 [내 Vercel에 설치] 버튼이 이 저장소로 연결돼요
-const repo = env.TEMPLATE_REPO || (!url && env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `https://github.com/${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : '');
+// TEMPLATE_REPO=none 이면 버튼을 숨겨요 (저장소가 아직 비공개일 때)
+const repo = env.TEMPLATE_REPO === 'none' ? '' : env.TEMPLATE_REPO || (!url && env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `https://github.com/${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : '');
 writeFileSync('dist/guide-config.js', `window.GUIDE_REPO = ${JSON.stringify(repo)};\n`);
 console.log(url ? `완료: ${url} 에 연결돼요` : '완료: 체험 모드 (예시 데이터)');
