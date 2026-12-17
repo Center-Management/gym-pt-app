@@ -8,11 +8,14 @@
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import webpush from "npm:web-push@3.6.7";
 
-// 서버 전용 키는 Supabase가 함수에 자동으로 넣어 줘요 (예전 이름 / 새 이름 모두 지원)
+// 서버 전용 키는 Supabase가 함수에 자동으로 넣어 줘요. 새 방식 키를 먼저 쓰고, 없을 때만 예전 방식 키를 써요 (예전 키는 2027년 초에 없어져요)
 const envKey = (legacy: string, json: string) => {
-  const v = Deno.env.get(legacy);
-  if (v) return v;
-  try { return Object.values(JSON.parse(Deno.env.get(json) || "{}"))[0] as string | undefined; } catch (_) { return undefined; }
+  try {
+    const keys = JSON.parse(Deno.env.get(json) || "{}") as Record<string, string>;
+    const v = keys.default || Object.values(keys)[0];
+    if (v) return v;
+  } catch (_) { /* 아래에서 예전 방식 키를 써요 */ }
+  return Deno.env.get(legacy);
 };
 const db = createClient(Deno.env.get("SUPABASE_URL")!, envKey("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEYS")!, {
   auth: { persistSession: false },

@@ -20,7 +20,7 @@
    | 이름 | 값 |
    |---|---|
    | `SUPABASE_URL` | `https://프로젝트ID.supabase.co` |
-   | `SUPABASE_ANON_KEY` | Publishable key (`sb_publishable_...`) 또는 anon public 키 |
+   | `SUPABASE_ANON_KEY` | Publishable key (`sb_publishable_...`) |
 
 5. 생긴 주소를 Supabase → Authentication → URL Configuration에 넣어요.
 6. 앱에서 관리자 가입 코드로 가입하고, **센터 설정**에서 이름, 로고, 색, 개인정보 안내를 채워요.

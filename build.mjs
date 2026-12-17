@@ -19,6 +19,7 @@ if (url0) {
   if (role !== 'anon' && !key.startsWith('sb_publishable_')) stop('SUPABASE_ANON_KEY 값이 키가 아니에요. anon(public) 키나 sb_publishable_ 로 시작하는 키를 넣어 주세요.');
 }
 
+if (key.startsWith('eyJ')) console.warn('\n[알림] 예전 방식(anon) 키예요. Supabase가 2027년 초에 없앨 예정이니 sb_publishable_ 로 시작하는 키로 바꿔 주세요.\n');
 rmSync('dist', { recursive: true, force: true });
 cpSync('app', 'dist', { recursive: true });
 cpSync('supabase/setup.sql', 'dist/install/setup.txt');
