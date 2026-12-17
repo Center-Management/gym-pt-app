@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침</title>
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<style>
+  :root{--bg:#F5F6F8;--fg:#1B1E25;--muted:#5C616C;--line:#DDE0E6;--accent:#2456E6;--accent-ink:#2456E6;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121317;--fg:#ECEEF2;--muted:#A5AAB5;--line:#333741;color-scheme:dark}}:root[data-theme="dark"]{color-scheme:dark}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+  main{max-width:720px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left))}
+  h1{font-size:1.5rem;margin:0 0 4px} h2{font-size:1.05rem;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+  p,li{color:var(--fg)} .muted{color:var(--muted)} table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top} a{color:var(--accent-ink)}
+  .fill{background:#ffd54f55;padding:0 4px;border-radius:4px}
+</style>
+</head>
+<body data-page="privacy">
+<main>
+<!-- 센터 정보는 앱의 [센터 설정 → 개인정보 안내]에서 입력하면 자동으로 채워져요. 게시 전 전문가 검토를 권장해요. -->
+<h1>개인정보 처리방침</h1>
+<p class="muted"><span data-b="full" class="fill">○○○</span>(이하 "센터")는 「개인정보 보호법」에 따라 회원의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 처리방침을 둡니다.</p>
+<p class="muted">시행일: <span data-b="effective" class="fill">○년 ○월 ○일</span></p>
+
+<h2>1. 수집하는 개인정보와 목적</h2>
+<table>
+<tr><th>구분</th><th>항목</th><th>목적</th></tr>
+<tr><td>필수</td><td>이메일, 비밀번호(암호화 저장), 이름, 연락처 뒤 4자리</td><td>회원 식별, 로그인, 담당 트레이너 연결</td></tr>
+<tr><td>필수</td><td>PT 수업 일정·기록, 개인 운동 기록, 이용권 횟수·만료일</td><td>PT 수업 진행과 이용권 관리</td></tr>
+<tr><td>민감정보(건강정보)</td><td>인바디(체중·골격근량·체지방률), 식단 기록, 체형(비포·애프터) 사진</td><td>운동·식단 지도와 몸 변화 확인</td></tr>
+<tr><td>자동 수집</td><td>알림 수신용 기기 정보(웹 푸시 구독 정보)</td><td>수업 전날·당일 알림 발송</td></tr>
+</table>
+<p>건강정보는 회원이 가입할 때 별도로 동의한 경우에만 처리해요.</p>
+
+<h2>2. 보유 기간</h2>
+<p>회원 탈퇴 또는 PT 이용 종료 후 <span data-b="retention" class="fill">○년</span>이 지나면 지체 없이 파기해요. 회원이 요청하면 그 전에도 삭제해요. 다른 법령에서 보관을 정한 경우에는 그 기간 동안 보관해요.</p>
+
+<h2>3. 개인정보를 볼 수 있는 사람</h2>
+<p>회원 본인, 담당 트레이너, 센터 관리자만 볼 수 있어요. 다른 트레이너나 다른 회원은 볼 수 없도록 서버에서 막고 있어요. 체형 사진은 본인·담당 트레이너·관리자만 열 수 있는 비공개 저장소에 보관해요.</p>
+
+<h2>4. 처리 위탁</h2>
+<table>
+<tr><th>수탁 업체</th><th>위탁 업무</th></tr>
+<tr><td>Supabase Inc.</td><td>회원 계정과 데이터 저장 (센터가 Supabase에서 고른 지역의 서버)</td></tr>
+<tr><td>앱 호스팅 업체 (Vercel Inc. 등)</td><td>앱 화면 파일 제공 (개인정보는 저장하지 않음)</td></tr>
+</table>
+
+<h2>5. 회원의 권리</h2>
+<p>회원은 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요청할 수 있어요. 아래 연락처로 요청하면 지체 없이 처리해요.</p>
+
+<h2>6. 안전성 확보 조치</h2>
+<ul>
+<li>비밀번호 암호화 저장, 전 구간 HTTPS 암호화 통신</li>
+<li>역할별 접근 권한 제한 (회원·트레이너·관리자)</li>
+<li>식단 사진은 받지 않아 수집 정보를 최소화</li>
+</ul>
+
+<h2>7. 개인정보 보호책임자</h2>
+<p>성명: <span data-b="officer" class="fill">○○○</span> · 직책: <span data-b="officerTitle" class="fill">○○</span><br>연락처: <span data-b="phone" class="fill">○○○</span> · 이메일: <span data-b="email" class="fill">○○○</span></p>
+<p class="muted">개인정보 침해 신고·상담: 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118)</p>
+<p><a href="./">← 앱으로 돌아가기</a></p>
+</main>
+<script src="config.js"></script>
+<script src="brand.js"></script>
+<script>
+(async () => {
+  if (BRAND_LIVE) await fetchBrand(); else try { applyBrand((JSON.parse(localStorage.getItem('gymapp-demo-v1')) || {}).brand); } catch (e) {}
+  const b = { ...BRAND }; b.full = b.full || b.name;
+  if (b.effective) { const [y, m, d] = b.effective.split('-').map(Number); b.effective = `${y}년 ${m}월 ${d}일`; }
+  document.querySelectorAll('[data-b]').forEach(e => { const v = b[e.dataset.b]; if (v) { e.textContent = v; e.classList.remove('fill'); } });
+})();
+</script>
+</body>
+</html>
