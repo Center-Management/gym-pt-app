@@ -21,7 +21,7 @@ if (url0) {
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('app', 'dist', { recursive: true });
-cpSync('supabase/setup.sql', 'dist/install/setup.sql');
+cpSync('supabase/setup.sql', 'dist/install/setup.txt');
 cpSync('supabase/functions/send-reminders/index.ts', 'dist/install/send-reminders.txt');
 if (url) writeFileSync('dist/config.js', `window.GYM_CONFIG = ${JSON.stringify({ supabaseUrl: url, supabaseAnonKey: key })};\n`);
 
