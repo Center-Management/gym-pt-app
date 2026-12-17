@@ -12,7 +12,8 @@ MODALS.brand = function () {
   const warn = brandWarnings(d);
   const look = `${fld('앱에 보이는 이름', `<input type="text" id="brn" maxlength="20" ${bind('name', d.name)} placeholder="예) 오늘의 GYM">`)}
     <div class="field">로고<div class="logoedit">${d.logo ? `<img src="${esc(d.logo)}" alt="지금 로고">` : `<span class="monoprev">${brandLogo('logo')}</span>`}<div><label class="btn sm upl">${d.logo ? '로고 바꾸기' : '로고 올리기'}<input class="vh" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-blogo="1"></label>${d.logo ? '<button class="btn sm ghost" data-act="bLogoDel">로고 빼기</button>' : ''}<p class="muted small">정사각형 이미지가 가장 예뻐요. 배경이 투명한 PNG도 돼요. 로고가 없으면 이름 첫 글자로 만들어 줘요.</p></div></div></div>
-    <div class="field">로고 배경 (휴대폰 홈 화면 아이콘)<div class="cntchips">${[['white', '흰색'], ['color', '대표색'], ['black', '검정']].map(([k, l]) => `<button class="chip ${(d.iconBg || 'white') === k ? 'on' : ''}" data-act="bSet" data-k="iconBg" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+    <div class="field">로고 배경 (휴대폰 홈 화면 아이콘)<div class="cntchips">${[['white', '흰색'], ['color', '대표색'], ['black', '검정']].map(([k, l]) => `<button class="chip ${(d.iconBg || 'white') === k ? 'on' : ''}" data-act="bSet" data-k="iconBg" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <p class="muted small">회원에게 나눠 줄 <a href="install.html" target="_blank" rel="noopener">앱 설치 안내지 만들기</a> (A4, QR 포함). 이름과 로고를 저장한 뒤에 열어 주세요.</p>`;
   const color = `<div class="field">대표색<div class="presets">${BRAND_PRESETS.map(([c, n]) => `<button class="preset ${(d.color || DEFAULT_COLOR).toUpperCase() === c ? 'on' : ''}" style="--sw:${c}" data-act="bSet" data-k="color" data-v="${c}" aria-label="${n}" title="${n}"></button>`).join('')}</div></div>
     ${colorRow('color', '직접 고르기', d.color || DEFAULT_COLOR, DEFAULT_COLOR)}
     <p class="muted small">버튼, 메뉴, 그래프 색이 함께 바뀌어요. 글자는 잘 읽히도록 진하기를 자동으로 맞춰요.</p>

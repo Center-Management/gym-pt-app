@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원용 앱 설치 안내지</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9EAED;color:#1B1C20;font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 만드는 칸 (인쇄에는 안 나와요) */
+.tool{max-width:210mm;margin:0 auto;padding:22px 16px 18px}
+.tool h1{font-size:1.4rem;margin:0 0 4px}.tool p{margin:0 0 14px;color:#50545E;line-height:1.6;font-size:.95rem}
+.form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end}
+.form label{display:grid;gap:5px;font-size:.88rem;font-weight:600;min-width:0}
+.form input[type=text]{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid #B9BDC6;border-radius:9px;background:#fff;color:inherit;width:100%;min-width:0}
+.form input[type=color]{width:64px;height:44px;padding:3px;border:1px solid #B9BDC6;border-radius:9px;background:#fff;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border:1px solid #B9BDC6;background:#fff;color:#1B1C20;border-radius:9px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:#1B1C20;border-color:#1B1C20;color:#fff}
+.btn:focus-within,.btn:focus-visible,input:focus-visible{outline:3px solid #6E9BFF;outline-offset:2px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.tool .warn{background:#FFF1D1;color:#5E3F00;border-radius:9px;padding:10px 14px;margin:14px 0 0!important}
+@media (max-width:620px){.form{grid-template-columns:1fr auto}.form .u{grid-column:1/-1;order:3}}
+/* 안내지 */
+.fit{margin:0 auto 30px;overflow:hidden}
+.sheet{width:210mm;height:297mm;background:#FAF9F6;display:flex;flex-direction:column;transform-origin:0 0;overflow:hidden;line-height:1.5}
+.hd{background:var(--c);color:var(--on);padding:9mm 10.5mm;display:flex;justify-content:space-between;align-items:center;gap:8mm;height:64mm;flex:none}
+.hd .txt{min-width:0;flex:1}
+.hd p.who{display:flex;align-items:center;gap:2.6mm;font-weight:600;font-size:4mm;margin:0 0 3mm}
+.who img,.who svg{width:10mm;height:10mm;border-radius:2.4mm;object-fit:cover;background:#fff;flex:none}
+.hd h2{font-size:var(--ts,10.4mm);line-height:1.2;margin:0 0 2.4mm;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.hd p{margin:0;font-size:4mm;line-height:1.5}
+.url{display:inline-block;background:#1B1C20;color:#fff;border-radius:9mm;padding:1.6mm 4.4mm;font-weight:600;font-size:3.9mm;margin-top:3mm;word-break:break-all}
+.qr{background:#fff;color:#1B1C20;border-radius:4.5mm;padding:4mm 4mm 2.6mm;text-align:center;font-size:3.5mm;font-weight:600;flex:none}
+.qr svg{display:block;width:37mm;height:37mm;margin:0 0 1.6mm}
+.bd{flex:1;padding:6mm 10.5mm 7mm;display:flex;flex-direction:column;justify-content:space-between}
+.os{display:flex;align-items:center;gap:2.6mm;font-size:5.7mm;font-weight:700;letter-spacing:-.02em;margin:0 0 3mm}
+.os i{font-style:normal;background:#1B1C20;color:#fff;border-radius:6mm;padding:.8mm 3.2mm;font-size:3.8mm;letter-spacing:0}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}
+.st b.t{display:flex;align-items:center;gap:1.6mm;font-size:3.9mm;margin:2.2mm 0 .8mm;white-space:nowrap;letter-spacing:-.02em}
+.st b.t u{text-decoration:none;width:5.2mm;height:5.2mm;border-radius:50%;background:#1B1C20;color:#fff;font-size:3.2mm;display:grid;place-items:center;flex:none;letter-spacing:0}
+.st p{margin:0;font-size:3.4mm;line-height:1.42;color:#3D4048}.st p b{color:#1B1C20}
+.box{background:#fff;border:.3mm solid #DDDAD2;border-radius:3.4mm;padding:3mm 3.6mm}
+.box b.h{display:block;font-size:3.8mm;margin:0 0 .8mm}.box p{margin:0;font-size:3.4mm;line-height:1.48;color:#3D4048}.box p b{color:#1B1C20}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4mm}
+.foot{background:var(--c);color:var(--on);border-radius:3.4mm;text-align:center;font-weight:700;font-size:4.1mm;padding:2.8mm}
+/* 휴대폰 그림: 100 x 190 */
+.ph{display:block;width:26mm;height:auto;margin:0 auto}
+.ph text{font-family:inherit}
+@media print{body{background:#fff}.tool{display:none}.fit{margin:0;width:auto!important;height:auto!important}.sheet{transform:none!important}}
+</style>
+</head>
+<body data-page="install">
+<div class="tool">
+  <h1>회원용 앱 설치 안내지</h1>
+  <p>우리 센터 이름, 로고, 색, 주소가 들어간 A4 안내지예요. 인쇄해서 카운터에 붙이거나, PDF로 저장해 카톡으로 보내세요.</p>
+  <div class="form">
+    <label>센터(앱) 이름<input type="text" id="n" maxlength="20" autocomplete="off"></label>
+    <label class="u">앱 주소<input type="text" id="u" inputmode="url" autocomplete="off" placeholder="예) my-gym.vercel.app"></label>
+    <label>대표색<input type="color" id="c"></label>
+  </div>
+  <div class="acts">
+    <button class="btn pri" id="print">인쇄하기 · PDF로 저장</button>
+    <label class="btn">로고 바꾸기<input type="file" id="l" accept="image/*"></label>
+  </div>
+  <p class="warn" id="w" hidden></p>
+</div>
+<div class="fit" id="fit"><div class="sheet" id="sheet"></div></div>
+<script src="config.js"></script>
+<script src="brand.js"></script>
+<script src="qrcode.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), e = bEsc, live = BRAND_LIVE;
+  const here = location.protocol.startsWith('http') ? (location.host + location.pathname.replace(/[^/]*$/, '')).replace(/\/$/, '') : '';
+  const S = { name: '', url: live ? here : '', color: DEFAULT_COLOR, logo: '' };
+  const clean = v => v.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  const short = (v, n) => ([...v].length > n ? [...v].slice(0, n - 1).join('') + '…' : v);
+
+  const qr = (text, dark) => {
+    const q = qrcode(0, 'M'); q.addData(text, 'Byte'); q.make();
+    const n = q.getModuleCount(); let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
+    return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges" role="img" aria-label="앱 주소 QR 코드"><path fill="${dark}" d="${d}"/></svg>`;
+  };
+  const logo = (x, y, s, p) => S.logo ? `<image href="${e(S.logo)}" x="${x}" y="${y}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid slice"/>`
+    : `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .24}" fill="${p.accent}"/><text x="${x + s / 2}" y="${y + s * .72}" text-anchor="middle" font-size="${s * .6}" font-weight="700" fill="${p['on-accent']}">${e(first())}</text>`;
+  const first = () => [...S.name].find(c => /[\p{L}\p{N}]/u.test(c)) || 'G';
+
+  // 휴대폰 한 대 그리기. kind: 어떤 단계인지
+  function phone(kind, p) {
+    const C = p.accent, K = '#1B1C20', ring = p['accent-ink'], G = '#E9E5DC', nm = e(short(S.name, 9)), host = e(short(clean(S.url) || '우리센터.vercel.app', 18));
+    const T = (x, y, t, s = 5, o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${K}" ${o}>${t}</text>`;
+    const R = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${ring}" stroke-width="2.2"/>`;
+    const tap = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="${ring}" opacity=".28"/><circle cx="${x}" cy="${y}" r="3.8" fill="${ring}" stroke="#fff" stroke-width="1.2"/>`;
+    const ham = (x, y) => `<path d="M${x} ${y}h7M${x} ${y + 2.8}h7M${x} ${y + 5.6}h4.6" stroke="${K}" stroke-width="1.1" stroke-linecap="round"/>`;
+    const and = kind[0] === 'a', top = and ? 30 : 14;
+    let s = `<rect x="4" y="4" width="92" height="182" rx="10" fill="#fff"/>`;
+    s += `<rect x="4" y="${top}" width="92" height="27" fill="${C}"/><text x="10" y="${top + 12}" font-size="7.4" font-weight="700" fill="${p['on-accent']}">${nm}</text><text x="10" y="${top + 20}" font-size="4.6" fill="${p['on-accent']}">오늘도 힘내세요!</text>`;
+    for (let i = 0; i < 3; i++) s += `<rect x="10" y="${top + 34 + i * 20}" width="80" height="15" rx="3" fill="${G}"/>`;
+    const bar = () => `<rect x="7" y="163" width="13" height="13" rx="6.5" fill="#F1EEE7"/><path d="M14.6 166.6l-3 3 3 3" fill="none" stroke="${K}" stroke-width="1.1" stroke-linecap="round"/><rect x="23" y="163" width="54" height="13" rx="6.5" fill="#F1EEE7"/>${ham(27, 166.8)}${T(37, 171.3, e(short(clean(S.url) || '우리센터.vercel.app', 14)), 4.2)}<rect x="80" y="163" width="13" height="13" rx="6.5" fill="#F1EEE7"/><rect x="84.2" y="167.2" width="4.6" height="4.6" rx="1" fill="none" stroke="${K}" stroke-width="1"/>`;
+    const abar = () => `<rect x="4" y="14" width="92" height="16" fill="#fff"/><rect x="9" y="16" width="70" height="11" rx="5.5" fill="#F1EEE7"/>${T(44, 23.2, host, 4.4, 'text-anchor="middle"')}<g fill="${K}"><circle cx="88" cy="18.4" r="1.1"/><circle cx="88" cy="22" r="1.1"/><circle cx="88" cy="25.6" r="1.1"/></g>`;
+    const dim = `<rect x="4" y="4" width="92" height="182" fill="#000" opacity=".34"/>`;
+    if (!and) s += bar(); else s += abar();
+    if (kind === 'i1') s += R(23, 162, 54, 15, 7.5);
+    if (kind === 'i2') s += R(23.5, 162, 13.5, 15, 4) + tap(30, 182);
+    if (kind === 'i3') { s += `<rect x="16" y="62" width="74" height="93" rx="6" fill="#fff" stroke="#D9D5CB" stroke-width=".6"/>`;
+      ['공유', '북마크에 추가', '읽기 목록에 추가', '페이지에서 찾기', '페이지 확대/축소', '방해 요소 가리기'].forEach((t, i) => { s += `<rect x="22" y="${69.6 + i * 14}" width="5" height="5" rx="1.2" fill="none" stroke="${K}" stroke-width=".8"/>${T(31, 74.2 + i * 14, t, 5.4, i ? '' : 'font-weight="700"')}`; }); s += R(18, 64.5, 70, 15, 4) + tap(80, 72); }
+    if (kind === 'i4') { s += dim + `<path d="M4 74q0-7 7-7h78q7 0 7 7v112H4z" fill="#FAF9F6"/>`;
+      ['복사', '읽기 목록에 추가', '북마크 추가', '홈 화면에 추가'].forEach((t, i) => { s += `<rect x="9" y="${76 + i * 20}" width="82" height="16" rx="3.4" fill="${i === 3 ? '#fff' : '#F1EEE7'}"/>${T(14, 86 + i * 20, t, 5.8, i === 3 ? 'font-weight="700"' : '')}`; }); s += `<path d="M60 ${139.8}h7v7h-7zM63.5 141.4v3.8M61.6 143.3h3.8" fill="none" stroke="${K}" stroke-width=".9"/>` + R(8, 135, 84, 18, 4.4) + tap(84, 144); }
+    if (kind === 'i5') { s += `<rect x="4" y="14" width="92" height="172" fill="#F4F1EA"/>${T(10, 27, '취소', 5.4, 'opacity=".7"')}${T(50, 27, '홈 화면에 추가', 5.8, 'text-anchor="middle" font-weight="700"')}${T(85, 27, '추가', 5.8, 'text-anchor="middle" font-weight="700"')}${R(76.5, 18.5, 17, 13, 4)}${tap(85, 39)}<rect x="10" y="48" width="80" height="24" rx="4" fill="#fff"/>${logo(14, 51, 18, p)}${T(37, 59.4, nm, 6, 'font-weight="700"')}${T(37, 67, e(short(clean(S.url) || '우리센터.vercel.app', 17)), 4.2, 'opacity=".7"')}<rect x="10" y="77" width="80" height="15" rx="4" fill="#fff"/>${T(14.5, 86.6, '웹 앱으로 열기', 5.6)}<rect x="72" y="80.4" width="14" height="8.2" rx="4.1" fill="#34B45A"/><circle cx="81.8" cy="84.5" r="3.4" fill="#fff"/>`;
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) s += `<rect x="${12 + x * 20.6}" y="${106 + y * 24}" width="14" height="14" rx="3.6" fill="#E0DBCF"/>`; }
+    if (kind === 'a1') s += R(8, 15, 72, 13, 6.5);
+    if (kind === 'a2') s += R(83, 14.6, 10, 14.6, 3.4) + tap(88, 37);
+    if (kind === 'a3') { s += `<rect x="36" y="16" width="57" height="94" rx="4" fill="#fff" stroke="#D9D5CB" stroke-width=".6"/>`; ['새 탭', '북마크', '방문 기록', '공유', '홈 화면에 추가'].forEach((t, i) => { s += T(41, 29.6 + i * 17, t, 5.6, i === 4 ? 'font-weight="700"' : ''); }); s += R(37.5, 88.6, 54, 16, 4) + tap(84, 107); }
+    if (kind === 'a4') { s += dim + `<rect x="11" y="62" width="78" height="60" rx="6" fill="#fff"/>${T(18, 75, '앱 설치', 6.6, 'font-weight="700"')}${logo(18, 81, 14, p)}${T(37, 90, nm, 5.8)}${T(48, 113.4, '취소', 5.6, 'opacity=".75"')}<rect x="64" y="105" width="20" height="12" rx="6" fill="#1B1C20"/><text x="74" y="113.2" text-anchor="middle" font-size="5.8" font-weight="700" fill="#fff">설치</text>${R(62.4, 103.4, 23.2, 15.2, 7.6)}${tap(74, 126)}`; }
+    const id = 'k' + kind;
+    return `<svg class="ph" viewBox="0 0 100 190" aria-hidden="true"><defs><clipPath id="${id}"><rect x="4" y="4" width="92" height="182" rx="10"/></clipPath></defs><g clip-path="url(#${id})">${s}</g><rect x="2" y="2" width="96" height="186" rx="12" fill="none" stroke="#1B1C20" stroke-width="4"/><rect x="38" y="7" width="24" height="5" rx="2.5" fill="#1B1C20"/></svg>`;
+  }
+  const step = (k, i, t, d, p) => `<div class="st">${phone(k, p)}<b class="t"><u>${i}</u>${t}</b><p>${d}</p></div>`;
+
+  function draw() {
+    const p = brandPalette({ color: S.color }).light, nm = e(S.name), url = clean(S.url), sh = $('#sheet');
+    sh.style.setProperty('--c', p.accent); sh.style.setProperty('--on', p['on-accent']);
+    sh.style.setProperty('--ts', ([...S.name].length > 12 ? 7.6 : [...S.name].length > 8 ? 8.8 : 10.4) + 'mm');
+    sh.innerHTML = `<div class="hd"><div class="txt"><p class="who"><svg viewBox="0 0 40 40">${logo(0, 0, 40, { accent: S.logo ? '#fff' : '#1B1C20', 'on-accent': '#fff' })}</svg>${nm} 회원님께</p><h2>${nm} 앱 설치 안내</h2><p>앱스토어 없이 휴대폰 홈 화면에 바로 설치해요.<br>PT 일정과 기록을 한눈에 확인하세요.</p><span class="url">${e(url || '앱 주소를 넣어 주세요')}</span></div>
+      <div class="qr">${url ? qr('https://' + url, '#1B1C20') : '<svg viewBox="0 0 10 10"><rect width="10" height="10" rx="1" fill="#E9EAED"/></svg>'}카메라로 찍어주세요</div></div>
+    <div class="bd"><section><h3 class="os"><i>iPhone</i>아이폰 설치 방법 · Safari</h3><div class="row">
+      ${step('i1', 1, 'Safari 열기', 'QR을 찍으면 Safari로 열려요', p)}${step('i2', 2, '≡ 버튼', '아래 주소창 왼쪽 ≡를 눌러요', p)}${step('i3', 3, '공유', '메뉴에서 <b>공유</b>를 눌러요', p)}${step('i4', 4, '홈 화면에 추가', '목록을 내려서 찾아 눌러요', p)}${step('i5', 5, '추가 → 끝!', '오른쪽 위 <b>추가</b>를 눌러요', p)}</div></section>
+    <section><h3 class="os"><i>Android</i>안드로이드 설치 방법 · Chrome</h3><div class="row">
+      ${step('a1', 1, 'Chrome 열기', 'QR을 찍어 Chrome으로 열어요', p)}${step('a2', 2, '⋮ 메뉴', '오른쪽 위 <b>점 세 개</b>를 눌러요', p)}${step('a3', 3, '홈 화면에 추가', '<b>앱 설치</b>로 보일 수도 있어요', p)}${step('a4', 4, '설치 → 끝!', '<b>설치</b> 또는 <b>추가</b>를 눌러요', p)}
+      <div style="display:grid;gap:3mm;align-content:start"><div class="box"><b class="h">삼성 인터넷</b><p>아래 ≡ 메뉴<br>→ <b>현재 페이지 추가</b><br>→ <b>홈 화면</b></p></div><div class="box"><b class="h">아이폰에 ≡가 없으면</b><p>화면 아래 <b>공유</b> 버튼(네모에 위 화살표)을 바로 눌러요</p></div></div></div></section>
+    <div class="notes"><div class="box"><b class="h">카카오톡에서 열었다면</b><p>카톡 화면에서는 설치가 안 돼요. 메뉴의 <b>다른 브라우저로 열기</b>를 눌러주세요.</p></div><div class="box"><b class="h">아이폰 ‘웹 앱으로 열기’</b><p>마지막 화면에 이 스위치가 보이면 <b>켠 채로</b> 추가해주세요.</p></div><div class="box"><b class="h">설치한 다음에는</b><p>홈 화면 아이콘으로 열고, 처음이면 받은 <b>초대 코드</b>로 가입해주세요.</p></div></div>
+    <div class="foot">어려우시면 카운터나 담당 트레이너에게 말씀해주세요. 바로 도와드릴게요!</div></div>`;
+    const w = $('#w'), bad = !url ? '앱 주소를 넣으면 QR이 만들어져요. 설치할 때 받은 vercel.app 주소예요.' : !/^[^\s/]+\.[^\s/.]{2,}(\/\S*)?$/.test(url) ? '앱 주소를 다시 확인해 주세요. 예) my-gym.vercel.app' : '';
+    w.textContent = bad; w.hidden = !bad;
+  }
+  function fit() { const s = $('#sheet'), k = Math.min(1, document.documentElement.clientWidth / s.offsetWidth), f = $('#fit'); s.style.transform = k < 1 ? `scale(${k})` : ''; f.style.width = s.offsetWidth * k + 'px'; f.style.height = s.offsetHeight * k + 'px'; }
+  function take() { S.name = brandName(); S.color = isHex(BRAND.color) ? BRAND.color : DEFAULT_COLOR; S.logo = BRAND.logo || ''; $('#n').value = S.name; $('#u').value = S.url; $('#c').value = S.color.toLowerCase(); draw(); }
+  // 체험판에서는 체험판에 저장해 둔 이름과 색을 불러와요
+  if (!live) try { for (let i = 0; i < localStorage.length; i++) { const v = JSON.parse(localStorage.getItem(localStorage.key(i))); if (v && v.brand && v.brand.name) { BRAND = v.brand; break; } } } catch (x) {}
+  take(); fit(); addEventListener('resize', fit);
+  if (live) fetchBrand().then(take);
+  $('#n').oninput = x => { S.name = x.target.value.trim() || '우리 센터'; draw(); };
+  $('#u').oninput = x => { S.url = x.target.value; draw(); };
+  $('#c').oninput = x => { S.color = x.target.value; draw(); };
+  $('#l').onchange = x => { const f = x.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { S.logo = r.result; draw(); }; r.readAsDataURL(f); };
+  $('#print').onclick = () => print();
+})();
+</script>
+</body></html>
