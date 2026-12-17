@@ -4,10 +4,10 @@ import { cpSync, rmSync, writeFileSync } from 'node:fs';
 
 const env = process.env;
 const url0 = (env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-const key = (env.SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY || env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || '').trim();
+const key = (env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
 const stop = m => { console.error(`\n[설정 오류] ${m}\n`); process.exit(1); };
 
-if (!!url0 !== !!key) stop('SUPABASE_URL 과 SUPABASE_ANON_KEY 를 둘 다 넣어 주세요. (체험판으로 배포하려면 둘 다 비워 두세요)');
+if (!!url0 !== !!key) stop('SUPABASE_URL 과 SUPABASE_PUBLISHABLE_KEY 를 둘 다 넣어 주세요. (체험판으로 배포하려면 둘 다 비워 두세요)');
 let url = '';
 if (url0) {
   try { url = new URL(/^https?:\/\//.test(url0) ? url0 : `https://${url0}`).origin; } catch { stop('SUPABASE_URL 모양이 이상해요. 예) https://abcdefgh.supabase.co'); }
@@ -15,8 +15,8 @@ if (url0) {
   // 서버 전용 키가 공개 파일에 들어가면 회원 정보가 전부 새 나가요
   let role = '';
   try { role = JSON.parse(Buffer.from(key.split('.')[1] || '', 'base64url').toString()).role || ''; } catch { /* 새 방식 키 */ }
-  if (key.startsWith('sb_secret_') || role === 'service_role') stop('SUPABASE_ANON_KEY 에 비밀 키를 넣었어요. anon(public) 또는 sb_publishable_ 로 시작하는 키를 넣어 주세요. 방금 넣은 비밀 키는 Supabase에서 새로 바꾸는 게 안전해요.');
-  if (role !== 'anon' && !key.startsWith('sb_publishable_')) stop('SUPABASE_ANON_KEY 값이 키가 아니에요. anon(public) 키나 sb_publishable_ 로 시작하는 키를 넣어 주세요.');
+  if (key.startsWith('sb_secret_') || role === 'service_role') stop('SUPABASE_PUBLISHABLE_KEY 에 비밀 키를 넣었어요. sb_publishable_ 로 시작하는 키를 넣어 주세요. 방금 넣은 비밀 키는 Supabase에서 새로 바꾸는 게 안전해요.');
+  if (role !== 'anon' && !key.startsWith('sb_publishable_')) stop('SUPABASE_PUBLISHABLE_KEY 값이 키가 아니에요. sb_publishable_ 로 시작하는 키를 넣어 주세요.');
 }
 
 if (key.startsWith('eyJ')) console.warn('\n[알림] 예전 방식(anon) 키예요. Supabase가 2027년 초에 없앨 예정이니 sb_publishable_ 로 시작하는 키로 바꿔 주세요.\n');

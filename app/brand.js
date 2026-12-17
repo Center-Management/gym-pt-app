@@ -94,7 +94,7 @@ async function fetchBrand() {
     clearTimeout(t);
     if (r.ok) { const d = await r.json(); applyBrand(d.brand); GYM_CONFIG.vapidPublicKey = d.push || ''; }
     else msg = r.status === 404 ? '데이터베이스 설치가 아직 안 됐어요. Supabase SQL Editor에서 setup.sql을 실행해 주세요.'
-      : r.status === 401 ? 'Supabase 키가 맞지 않아요. Vercel의 SUPABASE_ANON_KEY 값을 확인해 주세요.' : `서버 설정을 읽지 못했어요. (${r.status})`;
+      : r.status === 401 ? 'Supabase 키가 맞지 않아요. Vercel의 SUPABASE_PUBLISHABLE_KEY 값을 확인해 주세요.' : `서버 설정을 읽지 못했어요. (${r.status})`;
   } catch (e) { msg = '서버에 연결하지 못했어요. 인터넷 연결이나 Supabase 주소를 확인해 주세요.'; }
   BRAND_READY = true;
   return msg;

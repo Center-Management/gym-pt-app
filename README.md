@@ -10,7 +10,7 @@
 
 ## 설치와 사용법
 
-자세한 안내는 [`app/guide.html`](app/guide.html)에 있어요. 앱을 올린 뒤에는 `앱주소/guide.html`에서 볼 수 있어요.
+그림으로 따라 하는 설명서는 [`app/guide.html`](app/guide.html)에 있어요. 앱을 올린 뒤에는 `앱주소/guide.html`에서 볼 수 있어요.
 
 1. Supabase에서 새 프로젝트를 만들어요 (Seoul).
 2. SQL Editor에 `supabase/setup.sql` 전체를 붙여넣고 실행해요. 결과에 나온 **관리자 가입 코드**를 적어 둬요.
@@ -20,7 +20,7 @@
    | 이름 | 값 |
    |---|---|
    | `SUPABASE_URL` | `https://프로젝트ID.supabase.co` |
-   | `SUPABASE_ANON_KEY` | Publishable key (`sb_publishable_...`) |
+   | `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_...`) |
 
 5. 생긴 주소를 Supabase → Authentication → URL Configuration에 넣어요.
 6. 앱에서 관리자 가입 코드로 가입하고, **센터 설정**에서 이름, 로고, 색, 개인정보 안내를 채워요.
